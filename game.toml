@@ -1,0 +1,72 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "N2O"
+id = "SLUS-00637"
+players = 2
+exe = "disc/SLUS_006.37"
+disc = ""   # your own .cue: the launcher asks for it and writes it here
+load_address = "0x80010880"
+entry_pc = "0x80012E24"
+text_size = "0x0000D000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "track01.bin"
+cue_name = "n2o.cue"
+boot_exe = "SLUS_006.37"
+known_sizes = [32455248]
+known_md5 = [
+  "2fdd8e68bdaa2a437c7db16109e55fa2",
+]
+known_sha1 = [
+  "1dd9709b0c2cd1fd106e1ae6dc3615c56958853e",
+]
+known_crc32 = [
+  "585d6baa",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+# Mod function-entry hooks (game C must be regenerated after changes):
+# 0x80073718 PutDispEnv (once per frame), 0x80045214 model draw, 0x800734DC DrawOTag -- n2o.reactive.
+mod_function_entry_funcs = ["0x80073718", "0x80045214", "0x800734DC"]
+
+[runtime]
+window_title = "N2O Remixed"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+# Direct IP matches run each player's own mod selection; the peers compare the
+# plan fingerprints (mods, options, tube files) and refuse to start on a mismatch.
+content_negotiation = true
+require_cue = true
+required_tracks = 11
+required_disc_fp = "5e25fbe1e6c4848b22a6ba3870d7c5df61a6d23f8445e818a8386e3ce2669241"
+
+[widescreen]
+# N2O widescreen (v1.00). Engaged only by the n2o.enhancement.widescreen mod
+# (Mods page); 4:3 stays the byte-identical default.
+offer = false
+# 3D tube shooter: wide on GTE-active frames; BIOS/FMV/menus stay 4:3.
+gte_game_mode = true
+# Squash path, not native-wide: N2O culls tube polygons on guest screen X, so
+# native-wide leaves black wedges in the reveal. Squash keeps guest SX inside
+# the 4:3 window and the game draws the whole wider view (verified 2026-11-22).
+native_wide = false
+auto_ui_squash = true

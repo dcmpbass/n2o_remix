@@ -1,0 +1,13 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "N2O",
+  "system": "PS1",
+  "type": "recomp",
+  "toolchain": "psxrecomp",
+  "status": "exploring",
+  "project": "N2ORecomp",
+  "original": {
+    "region": "USA",
+    "serial": "SLUS-00637"
+  }
+}

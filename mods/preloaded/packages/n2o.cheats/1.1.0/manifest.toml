@@ -1,0 +1,99 @@
+format_version = 5
+id = "n2o.cheats"
+version = "1.1.0"
+name = "N2O Cheats"
+author = "dcmpbass"
+description = "The game's own password cheats as toggles, no code entry needed. Each one behaves exactly like typing its code on the Enter Codes screen."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00637"
+
+[[feature]]
+id = "lives"
+name = "Infinite Lives"
+description = "Never lose a life."
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "lives"
+id = "n2o.cheats.lives"
+
+[[feature]]
+id = "weapons"
+name = "Infinite Weapons"
+description = "Special weapon ammo never runs out."
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "weapons"
+id = "n2o.cheats.weapons"
+
+[[feature]]
+id = "firewalls"
+name = "Infinite Firewalls"
+description = "Firewalls never run out."
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "firewalls"
+id = "n2o.cheats.firewalls"
+
+[[feature]]
+id = "no-bonus-reset"
+name = "No Bonus Reset on Death"
+description = "Your bonus is not reset when you die."
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "no-bonus-reset"
+id = "n2o.cheats.no-bonus-reset"
+
+[[feature]]
+id = "all-levels"
+name = "Full Level Access"
+description = "Start from any level."
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "all-levels"
+id = "n2o.cheats.all-levels"
+
+[[feature]]
+id = "bonus-levels"
+name = "Bonus Level Access"
+description = "Play any bonus level."
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "bonus-levels"
+id = "n2o.cheats.bonus-levels"
+
+[[feature]]
+id = "water"
+name = "Underwater Effect"
+description = "The game's hidden water distortion mode."
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "water"
+id = "n2o.cheats.water"
+
+[[feature]]
+id = "speedcore"
+name = "Unlock Speedcore"
+description = "Adds the hidden fifth ship, Speedcore, to ship select."
+group = "Cheats"
+default_enabled = false
+
+[[plugin]]
+feature = "speedcore"
+id = "n2o.cheats.speedcore"

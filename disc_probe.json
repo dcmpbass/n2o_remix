@@ -1,0 +1,31 @@
+{
+  "cue_path": "",
+  "cue_name": "n2o.cue",
+  "bin_name": "track01.bin",
+  "track_count": 1,
+  "data_track_size": 32455248,
+  "data_track_md5": "2fdd8e68bdaa2a437c7db16109e55fa2",
+  "data_track_sha1": "1dd9709b0c2cd1fd106e1ae6dc3615c56958853e",
+  "data_track_crc32": "585d6baa",
+  "boot_exe": "SLUS_006.37",
+  "serial": "SLUS-00637",
+  "serial_exe": "SLUS_006.37",
+  "volume_id": "N2O",
+  "display_name": "N2O",
+  "load_address": "0x80010880",
+  "entry_pc": "0x80012E24",
+  "text_size": "0x0000D000",
+  "stack_base": "0x801FFFF0",
+  "require_cue": true,
+  "required_disc_fp": "be1fc59ed9d165c8f225b2fe0da60facdc7a274a68bb61c8a633ee4dcf3b6069",
+  "boot_exe_sha256": "8291584bf5bce97fefd3ce858150ead2ce05f7fe8f8d17f4ef49ab23dc33bb4c",
+  "seed_count": 117,
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

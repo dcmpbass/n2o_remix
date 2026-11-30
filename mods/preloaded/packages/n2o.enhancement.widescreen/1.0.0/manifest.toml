@@ -1,0 +1,54 @@
+format_version = 5
+id = "n2o.enhancement.widescreen"
+version = "1.0.0"
+name = "N2O Widescreen"
+author = "dcmpbass"
+description = "Renders N2O gameplay at a wider field of view with HUD correction. Menus and video stay 4:3."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00637"
+
+[[feature]]
+id = "widescreen"
+name = "Widescreen (Experimental)"
+description = "Wider field of view in gameplay; choose a fixed or window-driven aspect."
+group = "Display"
+default_enabled = false
+
+[[option]]
+feature = "widescreen"
+id = "aspect"
+label = "Aspect ratio"
+description = "Adaptive follows the live window size from 4:3 through 21:9."
+group = "Display"
+type = "choice"
+default = "16:9"
+
+[[option.choice]]
+value = "16:9"
+label = "16:9"
+
+[[option.choice]]
+value = "21:9"
+label = "21:9"
+
+[[option.choice]]
+value = "adaptive"
+label = "Adaptive"
+
+[[plugin]]
+feature = "widescreen"
+id = "n2o.widescreen.16-9"
+when = { aspect = "16:9" }
+
+[[plugin]]
+feature = "widescreen"
+id = "n2o.widescreen.21-9"
+when = { aspect = "21:9" }
+
+[[plugin]]
+feature = "widescreen"
+id = "n2o.widescreen.adaptive"
+when = { aspect = "adaptive" }

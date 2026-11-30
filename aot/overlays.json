@@ -1,0 +1,89 @@
+{
+ "schema": "psxrecomp AOT methods v1",
+ "game_id": "SLUS-00637",
+ "disc_hashes": {
+  "sha256": "d8c683f0935522e49cdc152c212d12a16afa39d91cecc420d3d23de555506200"
+ },
+ "strict_bounds": true,
+ "static_output": "generated/overlays_static.c",
+ "expected_records": 2,
+ "generic_exclude_files": [
+  {
+   "files": [
+    "SLES_008.09"
+   ],
+   "reason": "PAL boot loader; this disc boots SLUS_006.37"
+  }
+ ],
+ "images": [
+  {
+   "method": "psx_exe",
+   "files": [
+    "N2O.EXE"
+   ],
+   "allow_missing": true,
+   "excluded_ranges": [
+    {
+     "start": "0x8007e8cc",
+     "end": "0x80085290",
+     "sha256": "8aeae5b6091925acfc34b975d7d43d3b07e50ac6ffaf478cc245f8d30f16130f",
+     "reason": "Not decompiled code per matching-decomp DB (data/rodata/compressed blob between/after known functions)"
+    },
+    {
+     "start": "0x80085b04",
+     "end": "0x8008a1b0",
+     "sha256": "8165af8930ccef533e9d3534b872368c4f9903fef340c1eddc12d030f01406b2",
+     "reason": "Not decompiled code per matching-decomp DB (data/rodata/compressed blob between/after known functions)"
+    },
+    {
+     "start": "0x8008a5c0",
+     "end": "0x8008c498",
+     "sha256": "317bbfb96c75d163e26b940838d15be42ba395a78d290165c809c1b5be0e486a",
+     "reason": "Not decompiled code per matching-decomp DB (data/rodata/compressed blob between/after known functions)"
+    },
+    {
+     "start": "0x8008ce70",
+     "end": "0x8008daec",
+     "sha256": "f62b5faa22cbec04311a2cac701e3a9fbc409855aa0817dba01a6af323dd4fa4",
+     "reason": "Not decompiled code per matching-decomp DB (data/rodata/strings); split around the hand-written asm decompressor 0x8008DAEC-0x8008DCE4 (live-verified 2026-11-21)"
+    },
+    {
+     "start": "0x8008dce4",
+     "end": "0x80091500",
+     "sha256": "69fe61da300eed7a81fe1ff6030f6f080a75513c80dcc5b0e5ad53bd4b560dbf",
+     "reason": "Not decompiled code per matching-decomp DB (data/rodata/strings); split around the hand-written asm decompressor 0x8008DAEC-0x8008DCE4 (live-verified 2026-11-21)"
+    }
+   ],
+   "entries": [
+    "0x8008daec"
+   ],
+   "dispatch_entries": [
+    "0x8006a8c8",
+    "0x8008db10",
+    "0x8008db30",
+    "0x8008db60",
+    "0x8008db90",
+    "0x8008dbe0",
+    "0x8008dc04",
+    "0x8008dc30",
+    "0x8008dc5c",
+    "0x8008dca0"
+   ]
+  },
+  {
+   "method": "psx_exe",
+   "files": [
+    "NEW.EXE"
+   ],
+   "allow_missing": true,
+   "excluded_ranges": [
+    {
+     "start": "0x8002f07c",
+     "end": "0x80072d00",
+     "sha256": "be82c373d5c9dbb41d50585554483be68d7d5c4a21cd3a5ad6ed6cd48ed90a16",
+     "reason": "Not decompiled code per matching-decomp DB (data/rodata/compressed blob between/after known functions)"
+    }
+   ]
+  }
+ ]
+}
