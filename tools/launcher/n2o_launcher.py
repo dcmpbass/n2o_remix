@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""n2o_launcher.py v1.11 -- N2O recomp launcher: mod/cheat/PGXP toggles, then Play.
+"""n2o_launcher.py v1.12 -- N2O recomp launcher: mod/cheat/graphics toggles, then Play.
+v1.12: Graphics box: resolution, glow (bloom), anti-aliasing, texture smoothing, screen model
++ scanlines, view width, Look (Neon: postfx/n2o_neon.pfx, pulsing with Audio-Reactive Glow);
+saved as engine player settings in the build's settings.toml
+("Default" leaves a setting to the engine). View width is ignored in netplay by the engine.
 v1.11: random tubes get Theme (Random or one of the editor's colour themes) and
 Intensity (Calm / Normal / Wild); both are part of the cache name and the match code.
 v1.10: "Random tubes from seed": all 30 levels and the enemy mixes generated from a
@@ -34,6 +38,7 @@ so this window is the switchboard. Everything it saves lives in the build dir:
   mods/state.toml  -- enabled features of the n2o.* mod packages (format 2);
                       entries for other packages are kept as they were.
   game.toml [video] -- geometry_correction / perspective_texturing (PGXP).
+  settings.toml [video] -- the Graphics box (engine player settings).
   game.toml [game] disc -- only when the configured disc image is missing.
   mods/installed/n2o.music -- generated package: the player's tracks, converted
                       by ffmpeg to raw CD audio in mods/music-cache, declared with
@@ -60,13 +65,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "trm"))
 import n2o_tubes  # noqa: E402
 
 from PySide6.QtCore import QCoreApplication, QProcess, QProcessEnvironment
-from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QFileDialog,
+from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QFileDialog, QFormLayout,
                                QGroupBox, QHBoxLayout, QLabel, QLineEdit, QPushButton,
                                QSpinBox, QVBoxLayout, QWidget)
 
 BUILD = Path(os.environ.get("N2O_BUILD", Path(__file__).resolve().parents[2] / "build-release"))
 STATE = BUILD / "mods" / "state.toml"
 GAME_TOML = BUILD / "game.toml"
+SETTINGS = BUILD / "settings.toml"
 BUNDLED = BUILD / "mods" / "bundled"
 PERMNODE = Path.home() / ".permnode" / "macnode.sh"
 PREFS = BUILD / "mods" / "n2o_launcher.json"
@@ -94,6 +100,21 @@ NETPLAY_MODES = (("off", "Off (single machine)"), ("host", "Host (player 1)"),
                  ("join", "Join (player 2)"))
 PGXP_KEYS = (("geometry_correction", "Smooth geometry (no polygon wobble)"),
              ("perspective_texturing", "Perspective-correct textures"))
+NEON_PFX = Path(__file__).resolve().parents[2] / "postfx" / "n2o_neon.pfx"
+# settings.toml [video] key, label, (value, text) choices; a "Default" entry (None) is added in
+# front and leaves the key to the engine. Values are the engine's (player_settings.h).
+GFX_CHOICES = (
+    ("internal_resolution", "Resolution", (("1x", "Native (240p)"), ("2x", "2x"), ("4x", "4x"),
+                                           ("6x", "6x"), ("8x", "8x"), ("display", "Match my screen"))),
+    ("bloom", "Glow (bloom)", ((0.0, "Off"), (0.6, "Soft"), (1.2, "Strong"), (2.0, "Max"))),
+    ("antialiasing_mode", "Anti-aliasing", (("off", "Off"), ("fxaa", "FXAA"), ("fxaa_hq", "FXAA HQ"))),
+    ("texture_filtering", "Texture smoothing", (("nearest", "Off (original pixels)"), ("bilinear", "Smooth"),
+                                                ("stable", "Smooth, no shimmer"), ("xbr", "Sharp upscale (xBR)"))),
+    ("crt_filter", "Screen", (("raw", "Clean"), ("crt", "CRT"), ("composite", "Composite"),
+                              ("trinitron", "Trinitron"))),
+    ("fov_scale", "View width", ((1.0, "Original"), (1.15, "Wider"), (1.3, "Much wider"), (1.5, "Widest"))),
+    ("post_shader", "Look", ((str(NEON_PFX), "Neon (best with PGXP on)"),)),
+)
 
 
 def load_packages():
@@ -109,8 +130,8 @@ def load_packages():
 def toml_value(v):
     if isinstance(v, bool):
         return "true" if v else "false"
-    if isinstance(v, int):
-        return str(v)
+    if isinstance(v, (int, float)):
+        return repr(v)
     return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
@@ -141,20 +162,31 @@ def write_state(managed, enabled):
     tmp.replace(STATE)
 
 
-def set_section_keys(section, values):
-    """Set/insert keys of one game.toml section, leaving every other line untouched."""
-    lines = GAME_TOML.read_text().splitlines()
+def set_toml_keys(path, section, values):
+    """Set keys of one section of a TOML file (None removes the key), leaving every other
+    line untouched; the file and the section are created when missing."""
+    lines = path.read_text().splitlines() if path.exists() else []
+    if f"[{section}]" not in (l.strip() for l in lines):
+        lines += ["", f"[{section}]"] if lines else [f"[{section}]"]
     start = next(i for i, l in enumerate(lines) if l.strip() == f"[{section}]")
     end = next((i for i in range(start + 1, len(lines)) if lines[i].lstrip().startswith("[")), len(lines))
     for key, val in values.items():
         pat = re.compile(rf"^\s*{key}\s*=")
         idx = next((i for i in range(start + 1, end) if pat.match(lines[i])), None)
-        if idx is None:
+        if val is None:
+            if idx is not None:
+                del lines[idx]
+                end -= 1
+        elif idx is None:
             lines.insert(start + 1, f"{key} = {toml_value(val)}")
             end += 1
         else:
             lines[idx] = f"{key} = {toml_value(val)}"
-    GAME_TOML.write_text("\n".join(lines) + "\n")
+    path.write_text("\n".join(lines) + "\n")
+
+
+def set_section_keys(section, values):
+    set_toml_keys(GAME_TOML, section, values)
 
 
 def game_config():
@@ -287,14 +319,34 @@ class Launcher(QWidget):
                 self.rows.append((pkg, feat, cb, widgets))
 
         video = game_config().get("video", {})
-        gfx = QGroupBox("Graphics (PGXP, about 15% slower)")
-        gfx.setLayout(QVBoxLayout())
+        player_video = (tomllib.loads(SETTINGS.read_text()).get("video", {})
+                        if SETTINGS.exists() else {})
+        gfx = QGroupBox("Graphics")
+        form = QFormLayout()
+        gfx.setLayout(form)
+        self.gfx = {}
+        for key, label, choices in GFX_CHOICES:
+            combo = QComboBox()
+            combo.addItem("Default", None)
+            for value, text in choices:
+                combo.addItem(text, value)
+            idx = combo.findData(player_video.get(key))
+            combo.setCurrentIndex(max(idx, 0))
+            form.addRow(label, combo)
+            self.gfx[key] = combo
+        self.scanlines = QCheckBox("Scanlines")
+        self.scanlines.setChecked(bool(player_video.get("scanlines", False)))
+        form.addRow("", self.scanlines)
         self.pgxp = {}
         for key, label in PGXP_KEYS:
-            cb = QCheckBox(label)
+            cb = QCheckBox(f"{label} (PGXP, about 15% slower)")
             cb.setChecked(bool(video.get(key, False)))
-            gfx.layout().addWidget(cb)
+            form.addRow("", cb)
             self.pgxp[key] = cb
+        form.addRow(QLabel("View width is ignored in netplay. Glow, anti-aliasing, the screen model\n"
+                           "and the Look only change the picture, never the game. Neon pulses with\n"
+                           "the music when Audio-Reactive Glow is on (style \"Screen only\" keeps\n"
+                           "the tube itself as it is)."))
 
         prefs = load_prefs()
         music = QGroupBox("Music")
@@ -623,6 +675,8 @@ class Launcher(QWidget):
                                      "net_mods": self.net_mods.isChecked(),
                                      **{f"tube_{k}": w.currentData() for k, w in self.tube_choice.items()}}))
         self.play_note = ""
+        set_toml_keys(SETTINGS, "video", {**{k: c.currentData() for k, c in self.gfx.items()},
+                                          "scanlines": self.scanlines.isChecked() or None})
         managed = {p["id"] for p in self.packages} | {MUSIC_PKG, TUBES_PKG}
         if self.net_mode.currentData() != "off":
             if not self.net_mods.isChecked():

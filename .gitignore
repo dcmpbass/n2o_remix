@@ -113,3 +113,6 @@ starvation_dump.jsonl
 
 # smoke test output (tools/smoke/n2o_smoke.py)
 smoke-out/
+
+# intro movie generation scratch (intro/n2o_intro_gen.py)
+intro/work/

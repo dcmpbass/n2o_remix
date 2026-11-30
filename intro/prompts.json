@@ -1,0 +1,124 @@
+{
+  "version": "1.07",
+  "style": "hand-drawn 2D comic animation, every frame looks like the ink drawings in the reference pictures, not 3D, not CGI, not photographic. 1990s alternative comic art turned into an animated series: heavy scratchy expressive black ink lines with uneven brushy line weight and hatching, wildly distorted proportions, deep black shadows and strong contrast, painterly textured colour with muted moody tones and sudden saturated neon accents, surreal dreamlike mood",
+  "negative": "3D render, CGI, realistic, photo, Pixar, soft shading, gradient, blurry, watermark, text, logo, extra limbs, deformed hands",
+  "sheet_suffix": "full body, front view, standing in a relaxed neutral pose, centered, plain white background, even flat lighting, no glow, no shading, no texture, no text",
+  "characters": {
+    "mantis": "Mantis, a lanky 17-year-old young woman with spiky black hair, an oversized bright red hoodie, baggy black jeans, white sneakers, red glow sticks in both fists, cheeky grin",
+    "angel": "Angel, a petite 17-year-old young woman with two round hair buns, a cyan bucket hat, a white crop top, huge wide-leg cyan rave pants, chunky white sneakers, big excited eyes",
+    "trident": "Trident, a stocky 17-year-old young man with round mirrored sunglasses, a bright yellow tracksuit, big black headphones around his neck, a calm half smile",
+    "cobra": "Cobra, a tall broad-shouldered 17-year-old young man with a short purple mohawk, a black sleeveless band shirt, a purple bomber jacket, ripped black cargo pants, heavy black combat boots, a silver chain, confident smirk",
+    "speedcore": "DJ Speedcore, a very tall and thin bald man with green visor goggles, a long BLACK coat with a high collar, long spidery fingers, a wide toothy grin",
+    "bug": "a chunky menacing beetle insect, glossy dark green shell, chrome mandibles, six spiky insect legs, a small round loudspeaker cone built into its back, glowing green eyes, a speaker grille set into its chest"
+  },
+  "shots": [
+    {
+      "id": 1,
+      "seconds": 6,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "Wide shot of a packed warehouse rave at night, a sea of dancers bouncing to the beat, green and magenta laser beams sweeping over the crowd, a DJ booth glowing at the far end, speaker stacks on both sides; <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> are small figures dancing in the middle of the crowd."
+    },
+    {
+      "id": 2,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> dance together in the middle of the crowd, laughing, glow sticks swinging, lasers flashing behind them."
+    },
+    {
+      "id": 3,
+      "seconds": 4,
+      "refs": [
+        "speedcore"
+      ],
+      "prompt": "<Picture 1> stands behind the DJ decks, throws both hands in the air, the crowd in the foreground cheers, strobe lights flash."
+    },
+    {
+      "id": 4,
+      "seconds": 5,
+      "refs": [
+        "speedcore"
+      ],
+      "prompt": "Close-up of <Picture 1>: he holds up a small glowing green computer chip between two fingers, places it on his tongue, and glowing green circuit-board lines spread quickly across his jaw and neck."
+    },
+    {
+      "id": 5,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> grin at each other and each place a small glowing green chip on their tongue; glowing circuit-board lines crawl over each of them, red on <Picture 1>, cyan on <Picture 2>, yellow on <Picture 3>, purple on <Picture 4>."
+    },
+    {
+      "id": 6,
+      "seconds": 5,
+      "refs": [
+        "bug"
+      ],
+      "prompt": "On the bass drop the giant speaker stacks bulge, shake and burst open in a cartoon explosion, and a stream of <Picture 1> creatures pours out of the broken speakers."
+    },
+    {
+      "id": 7,
+      "seconds": 5,
+      "refs": [
+        "bug"
+      ],
+      "prompt": "Chaos on the dance floor: dozens of <Picture 1> creatures scuttle through the crowd, cartoon ravers run and scatter in panic, lasers still sweeping."
+    },
+    {
+      "id": 8,
+      "seconds": 3,
+      "refs": [
+        "bug"
+      ],
+      "prompt": "A single <Picture 1> creature leaps straight at the camera, mandibles wide open, filling the frame."
+    },
+    {
+      "id": 9,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra",
+        "speedcore",
+        "bug"
+      ],
+      "prompt": "The camera lies tipped on its side on the floor; in the background <Picture 1>, <Picture 2>, <Picture 3>, <Picture 4> and <Picture 5> stand back to back, surrounded by a ring of <Picture 6> creatures closing in."
+    },
+    {
+      "id": 10,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra",
+        "speedcore"
+      ],
+      "prompt": "The camera lies tipped on its side; <Picture 1>, <Picture 2>, <Picture 3>, <Picture 4> and <Picture 5> each dissolve upward in a sparkling column of light like a teleporter beam: red for <Picture 1>, cyan for <Picture 2>, yellow for <Picture 3>, purple for <Picture 4>, green for <Picture 5>."
+    },
+    {
+      "id": 11,
+      "seconds": 3,
+      "refs": [
+        "bug"
+      ],
+      "prompt": "A <Picture 1> creature crawls up to the camera, fills the frame, and smashes the lens with its mandibles; the glass cracks and the picture cuts to black."
+    }
+  ],
+  "sheet_style": "1990s alternative comic character design: heavy scratchy expressive black ink lines, uneven brushy line weight, cross-hatching, wildly distorted proportions, painterly textured colour, strong contrast",
+  "sheet_negative": "3D render, CGI, photo, smooth vector art, clean flat cartoon, anime, chibi, gradient glow, blurry, multiple characters, several views, text, watermark"
+}

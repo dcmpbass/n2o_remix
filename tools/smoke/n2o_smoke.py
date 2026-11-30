@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""n2o_smoke.py v1.03 -- release smoke test for N2O Remixed.
+"""n2o_smoke.py v1.04 -- release smoke test for N2O Remixed.
 
-Copies the build into a throwaway folder (stock settings: every mod off, PGXP off, fresh
-memory cards, so your own setup is never touched and every build is judged the same way), boots it headless, and drives it from the
+Copies the build into a throwaway folder (stock settings: every mod off, PGXP off, no player settings,
+fresh memory cards, so your own setup is never touched and every build is judged the same way), boots it headless, and drives it from the
 title screen into tube 1 with a frame-locked input script (the debug port's input
 route: presses land on exact game frames, so host speed does not matter). At each
 checkpoint it saves a screenshot and the runtime's frame fingerprint (a rolling hash of
@@ -14,6 +14,8 @@ Fingerprint check: with a baseline recorded (--record) on a known-good build, la
 report each checkpoint as same / different. A difference is not a failure by itself
 (a different disc revision or a deliberate engine change also moves it); look at the
 screenshots.
+
+Needs only Python 3.11+ and rsync (no PySide6), so it runs on headless machines too.
 
 usage: n2o_smoke.py [--build DIR] [--disc CUE] [--out DIR] [--record] [--keep]
 --disc defaults to the disc in the build's game.toml (the launcher sets it).
@@ -43,7 +45,7 @@ HOLD = 4                       # frames a press is held
 # well-played build and a fresh one would not compare equal with them.
 EXCLUDE = ("_deps", "CMakeFiles", "build.ninja", ".ninja_*", "CMakeCache.txt", "*.cmake",
            "*.a", "memcards", "mods/state.toml*", "mods/tubes-cache", "N2O_Recompiled*",
-           "cache", "overlay_captures.json*")
+           "cache", "overlay_captures.json*", "settings.toml")   # player settings (e.g. view width)
 
 # (game frame, button) presses from power-on, mapped on the stock US disc (SLUS-00637):
 # attract "press X" -> main menu -> one player -> ship confirm -> level 1 start ->
@@ -87,11 +89,9 @@ def make_sandbox(build: Path) -> Path:
     box = Path(tempfile.mkdtemp(prefix="n2o-smoke-"))
     cmd = ["rsync", "-a"] + [f"--exclude={e}" for e in EXCLUDE] + [f"{build}/", f"{box}/"]
     subprocess.run(cmd, check=True)
-    os.environ["N2O_BUILD"] = str(box)    # the launcher module resolves its build at import
-    sys.path.insert(0, str(REPO / "tools" / "launcher"))
-    import n2o_launcher as launcher
-    managed = {p["id"] for p in launcher.load_packages()} | {launcher.MUSIC_PKG, launcher.TUBES_PKG}
-    launcher.write_state(managed, {})      # every managed mod off: the stock game
+    # An empty mod selection (what the launcher writes with nothing enabled): the stock game.
+    (box / "mods").mkdir(exist_ok=True)
+    (box / "mods" / "state.toml").write_text("format_version = 2\n")
     toml = box / "game.toml"               # PGXP changes guest writes, so the fingerprint too
     toml.write_text(re.sub(r"^(geometry_correction|perspective_texturing) = true$", r"\1 = false",
                            toml.read_text(), flags=re.M))
@@ -158,10 +158,13 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     box = make_sandbox(a.build)
     log = open(a.out / "game.log", "w")
+    env = dict(os.environ)
+    if sys.platform.startswith("linux") and not (env.get("DISPLAY") or env.get("WAYLAND_DISPLAY")):
+        env.setdefault("SDL_VIDEO_DRIVER", "dummy")   # no display server (a headless box)
     proc = subprocess.Popen(["nice", "-n", "10", f"./{EXE}", "--headless", "--no-launcher",
                              "--debug-port", str(PORT), "--memcard-dir", str(box / "memcards"),
                              "--disc", str(disc)],
-                            cwd=box, stdout=log, stderr=subprocess.STDOUT)
+                            cwd=box, env=env, stdout=log, stderr=subprocess.STDOUT)
     results, failure = {}, None
     try:
         if not wait_port(proc):

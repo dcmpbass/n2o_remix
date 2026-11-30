@@ -42,21 +42,26 @@ the original.
 
 - Your own N2O disc image (USA, SLUS-00637) as a `.cue` + `.bin` dump. Other
   versions are not supported.
-- macOS (tested on an Intel Mac) with the Xcode command line tools, CMake,
-  Ninja and Python 3.11. Other systems: psxrecomp supports Windows and Linux,
-  but this project's build script and launcher have only been tested on macOS.
-- For the launcher and tube editor: PySide6.
+- **macOS** (tested on an Intel Mac): the Xcode command line tools, CMake,
+  Ninja and Python 3.11 or newer.
+- **Linux** (tested on Ubuntu, x86-64): gcc or clang, CMake, Ninja, Python
+  3.11 or newer, and the usual SDL desktop development packages (X11 or
+  Wayland, ALSA or PulseAudio/PipeWire headers).
+- **Windows**: planned. psxrecomp supports it, but this project has not been
+  built and tested there yet.
+- For the launcher and tube editor: PySide6. For your own music: ffmpeg.
 
 ## Build
 
 ```bash
 git clone https://github.com/dcmpbass/n2o_remix.git
 cd n2o_remix
-N2O_DISC=/path/to/your/n2o.cue tools/build_mac.sh
+N2O_DISC=/path/to/your/n2o.cue tools/build.sh
 ```
 
 This builds the recompiler, translates the game from your disc and compiles
-it into `build-release/`. It takes a while the first time.
+it into `build-release/`. It takes a while the first time. `N2O_JOBS=2` uses
+fewer CPU cores (the default is 6).
 
 Then set up the launcher:
 
@@ -71,10 +76,12 @@ button starts the game. The tube editor runs the same way:
 `tools/launcher/venv/bin/python tools/tube_editor/n2o_tube_editor.py`.
 
 To check a build, run the smoke test: it boots a copy of the build with
-every mod off, plays into the first tube and fails on a crash or freeze.
+every mod off, plays into the first tube and fails on a crash or freeze. It
+needs only Python 3.11+, and `--disc` is only needed if you have not picked
+your disc in the launcher yet.
 
 ```bash
-tools/launcher/venv/bin/python tools/smoke/n2o_smoke.py
+python3 tools/smoke/n2o_smoke.py --disc /path/to/your/n2o.cue
 ```
 
 ## Online play

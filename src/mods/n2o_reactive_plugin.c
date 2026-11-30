@@ -1,4 +1,8 @@
-/* n2o_reactive_plugin.c v1.05 -- audio-reactive tube glow for N2O.
+/* n2o_reactive_plugin.c v1.06 -- audio-reactive tube glow for N2O.
+ * v1.06: the beat (0..1) also drives the u_beat uniform of a loaded post-effect chain
+ * (postfx/n2o_neon.pfx, the launcher's Neon look): the screen glow pulses with the music.
+ * Style "screen" leaves the tube itself untouched and only drives that uniform.
+ * Presentation only: the uniform never reaches guest state.
  * v1.05: inert in netplay. The glow follows host audio timing and edits guest
  * GTE registers and packets, so in a match (where both players' mods run in the
  * shared simulation) it would desync the peers; it stays off there.
@@ -37,6 +41,7 @@
  * the next DrawOTag unless the game has rewritten them meanwhile.
  */
 #include "mod_plugins.h"
+#include "host_overlay.h"
 #include "psx_netplay.h"
 #include "cpu_state.h"
 
@@ -149,6 +154,7 @@ static void n2o_reactive_frame(struct CPUState* cpu, uint32_t address)
         s_glow = beat > 1.0f ? 1.0f : beat;
     else
         s_glow *= 0.88f;                                 /* ~8 frames to fade */
+    psx_host_set_post_uniform("u_beat", s_glow, 0.0f, 0.0f, 0.0f);
     if (!s_fog)
         return;
     const float k = s_glow * s_gain;
@@ -275,8 +281,9 @@ static void n2o_reactive_activate(void)
             s_gain = (float)v / 10.0f;
     }
     if (psx_mod_option_value("n2o.reactive", "glow", "style", value, sizeof value)) {
-        s_fog = strcmp(value, "pulse") != 0;
-        s_pulse = strcmp(value, "fog") != 0;
+        const int screen = strcmp(value, "screen") == 0;
+        s_fog = !screen && strcmp(value, "pulse") != 0;
+        s_pulse = !screen && strcmp(value, "fog") != 0;
     }
     if (psx_mod_option_value("n2o.reactive", "glow", "tube_only", value, sizeof value))
         s_tube_only = strcmp(value, "false") != 0;
@@ -285,6 +292,7 @@ static void n2o_reactive_activate(void)
     memset(s_env, 0, sizeof s_env);
     s_glow = 0.0f;
     s_peak = 0.0f;
+    psx_host_set_post_uniform("u_beat", 0.0f, 0.0f, 0.0f, 0.0f);
     s_edit_count = s_hist_n = s_last_n = 0;
     s_tube_min = UINT32_MAX;
 }

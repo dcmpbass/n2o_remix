@@ -1,0 +1,17 @@
+{
+  "version": "1.00",
+  "note": "Rough cut: chosen take per shot (file name stem under work/shots), the part kept (from 'start' or from the end with 'tail'), seconds.",
+  "shots": [
+    {"id": 1,  "take": "shot01-2104374193", "start": 0.0, "seconds": 6.0},
+    {"id": 2,  "take": "shot02-270372",     "start": 0.0, "seconds": 5.0},
+    {"id": 3,  "take": "shot03-1862642060", "start": 0.0, "seconds": 4.0},
+    {"id": 4,  "take": "shot04-503391957",  "start": 0.0, "seconds": 5.0},
+    {"id": 5,  "take": "shot05-1198393594", "start": 0.0, "seconds": 5.0},
+    {"id": 6,  "take": "shot06-404256688",  "tail": true, "seconds": 3.0},
+    {"id": 7,  "take": "shot07-416961722",  "start": 0.0, "seconds": 5.0},
+    {"id": 8,  "take": "shot08-2544836",    "tail": true, "seconds": 3.0},
+    {"id": 9,  "take": "shot09-920300111",  "start": 0.0, "seconds": 5.0},
+    {"id": 10, "take": "shot10-437948722",  "start": 0.0, "seconds": 5.0},
+    {"id": 11, "take": "shot11-412615763",  "tail": true, "seconds": 3.0}
+  ]
+}
