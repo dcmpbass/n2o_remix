@@ -68,13 +68,21 @@ target_sources(psx-runtime PRIVATE ${N2O_MOD_PLUGIN_SOURCES})
 
 # Stage runtime configs next to the exe for direct build/ launches. Only copy
 # files that exist — never fail POST_BUILD when game_options.toml is absent.
-foreach(_PSX_RUNTIME_CONFIG game.toml game_options.toml)
-    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${_PSX_RUNTIME_CONFIG}")
-        add_custom_command(TARGET psx-runtime POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                "${CMAKE_CURRENT_SOURCE_DIR}/${_PSX_RUNTIME_CONFIG}"
-                "$<TARGET_FILE_DIR:psx-runtime>/${_PSX_RUNTIME_CONFIG}"
-            COMMENT "Staging ${_PSX_RUNTIME_CONFIG}"
-            VERBATIM)
-    endif()
-endforeach()
+# game.toml is staged only when missing: the build copy holds the player's disc
+# path and settings (written by the launcher), which a rebuild must keep.
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/game.toml")
+    add_custom_command(TARGET psx-runtime POST_BUILD
+        COMMAND ${CMAKE_COMMAND} "-DSRC=${CMAKE_CURRENT_SOURCE_DIR}/game.toml"
+            "-DDST_DIR=$<TARGET_FILE_DIR:psx-runtime>"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/n2o_stage_if_missing.cmake"
+        COMMENT "Staging game.toml (only if missing)"
+        VERBATIM)
+endif()
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/game_options.toml")
+    add_custom_command(TARGET psx-runtime POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/game_options.toml"
+            "$<TARGET_FILE_DIR:psx-runtime>/game_options.toml"
+        COMMENT "Staging game_options.toml"
+        VERBATIM)
+endif()

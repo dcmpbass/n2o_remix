@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""n2o_launcher.py v1.12 -- N2O recomp launcher: mod/cheat/graphics toggles, then Play.
+"""n2o_launcher.py v1.13 -- N2O recomp launcher: mod/cheat/graphics toggles, then Play.
+v1.13: "N2O Remixed intro movie" checkbox: the n2o.intro boot movie (after Crystal Method's),
+enabled when intro/n2o_intro_str.py has built it; never in a netplay match (each player's movie
+is built from their own disc, so the packages would not match).
 v1.12: Graphics box: resolution, glow (bloom), anti-aliasing, texture smoothing, screen model
 + scanlines, view width, Look (Neon: postfx/n2o_neon.pfx, pulsing with Audio-Reactive Glow);
 saved as engine player settings in the build's settings.toml
@@ -95,6 +98,9 @@ TUBES_CACHE = BUILD / "mods" / "tubes-cache"
 EDITOR_TRM = TUBES_CACHE / "editor.trm"
 EDITOR_ENEMIES = TUBES_CACHE / "editor.enemies"
 TUBE_INTENSITIES = (("Calm", 0.6), ("Normal", 1.0), ("Wild", 1.6))
+INTRO_PKG = "n2o.intro"
+INTRO_MOVIE = BUILD / "mods" / "intro-cache" / "n2o_intro.str"      # built by intro/n2o_intro_str.py
+INTRO_MANIFEST = BUILD / "mods" / "installed" / INTRO_PKG / "1.0.0" / "manifest.toml"
 LOCAL_ONLY_PKGS = {"n2o.reactive"}  # follows this machine's audio: never in a match
 NETPLAY_MODES = (("off", "Off (single machine)"), ("host", "Host (player 1)"),
                  ("join", "Join (player 2)"))
@@ -349,6 +355,13 @@ class Launcher(QWidget):
                            "the tube itself as it is)."))
 
         prefs = load_prefs()
+        have_intro = INTRO_MOVIE.is_file() and INTRO_MANIFEST.is_file()
+        self.intro = QCheckBox("N2O Remixed intro movie at boot (after Crystal Method's)")
+        self.intro.setEnabled(have_intro)
+        self.intro.setChecked(have_intro and bool(prefs.get("intro", False)))
+        if not have_intro:
+            self.intro.setToolTip("Not built yet: run intro/n2o_intro_str.py on your finished intro.")
+        form.addRow("", self.intro)
         music = QGroupBox("Music")
         music.setLayout(QVBoxLayout())
         self.music_mode = QComboBox()
@@ -663,6 +676,7 @@ class Launcher(QWidget):
                                      "match_loudness": self.match_loudness.isChecked(),
                                      "music_mode": self.music_mode.currentData(),
                                      "editor_tubes": self.editor_tubes.isChecked(),
+                                     "intro": self.intro.isChecked(),
                                      "tube_random": self.random_tubes.isChecked(),
                                      "tube_seed": self.tube_seed.value(),
                                      "tube_theme": self.tube_theme.currentData(),
@@ -677,7 +691,7 @@ class Launcher(QWidget):
         self.play_note = ""
         set_toml_keys(SETTINGS, "video", {**{k: c.currentData() for k, c in self.gfx.items()},
                                           "scanlines": self.scanlines.isChecked() or None})
-        managed = {p["id"] for p in self.packages} | {MUSIC_PKG, TUBES_PKG}
+        managed = {p["id"] for p in self.packages} | {MUSIC_PKG, TUBES_PKG, INTRO_PKG}
         if self.net_mode.currentData() != "off":
             if not self.net_mods.isChecked():
                 write_state(managed, {})
@@ -691,6 +705,8 @@ class Launcher(QWidget):
                      self.net_mode.currentData() == "off" else None)
         if resources:
             enabled[MUSIC_PKG] = ("1.0.0", {"music": ({}, resources)})
+        if self.intro.isChecked() and self.net_mode.currentData() == "off":
+            enabled[INTRO_PKG] = ("1.0.0", {"intro": ({}, {"movie": str(INTRO_MOVIE)})})
         if self.editor_tubes.isChecked() and EDITOR_TRM.is_file():
             resources = {"trm": str(EDITOR_TRM)}
             if EDITOR_ENEMIES.is_file():

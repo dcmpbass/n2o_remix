@@ -1,5 +1,5 @@
 {
-  "version": "1.07",
+  "version": "1.09",
   "style": "hand-drawn 2D comic animation, every frame looks like the ink drawings in the reference pictures, not 3D, not CGI, not photographic. 1990s alternative comic art turned into an animated series: heavy scratchy expressive black ink lines with uneven brushy line weight and hatching, wildly distorted proportions, deep black shadows and strong contrast, painterly textured colour with muted moody tones and sudden saturated neon accents, surreal dreamlike mood",
   "negative": "3D render, CGI, realistic, photo, Pixar, soft shading, gradient, blurry, watermark, text, logo, extra limbs, deformed hands",
   "sheet_suffix": "full body, front view, standing in a relaxed neutral pose, centered, plain white background, even flat lighting, no glow, no shading, no texture, no text",
@@ -21,7 +21,8 @@
         "trident",
         "cobra"
       ],
-      "prompt": "Wide shot of a packed warehouse rave at night, a sea of dancers bouncing to the beat, green and magenta laser beams sweeping over the crowd, a DJ booth glowing at the far end, speaker stacks on both sides; <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> are small figures dancing in the middle of the crowd."
+      "prompt": "Wide shot of a packed warehouse rave at night, a sea of dancers bouncing to the beat, green and magenta laser beams sweeping over the crowd, a DJ booth glowing at the far end, speaker stacks on both sides; <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> are small figures dancing in the middle of the crowd.",
+      "sfx": "packed warehouse rave crowd cheering and whooping, muffled heavy bass thump, laser hum"
     },
     {
       "id": 2,
@@ -32,7 +33,8 @@
         "trident",
         "cobra"
       ],
-      "prompt": "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> dance together in the middle of the crowd, laughing, glow sticks swinging, lasers flashing behind them."
+      "prompt": "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> dance together in the middle of the crowd, laughing, glow sticks swinging, lasers flashing behind them.",
+      "sfx": "crowd dancing and laughing, glow sticks whooshing through the air, muffled bass thump"
     },
     {
       "id": 3,
@@ -40,7 +42,8 @@
       "refs": [
         "speedcore"
       ],
-      "prompt": "<Picture 1> stands behind the DJ decks, throws both hands in the air, the crowd in the foreground cheers, strobe lights flash."
+      "prompt": "<Picture 1> stands behind the DJ decks, throws both hands in the air, the crowd in the foreground cheers, strobe lights flash.",
+      "sfx": "huge crowd cheering loudly, air horn blasts, muffled bass thump"
     },
     {
       "id": 4,
@@ -48,7 +51,8 @@
       "refs": [
         "speedcore"
       ],
-      "prompt": "Close-up of <Picture 1>: he holds up a small glowing green computer chip between two fingers, places it on his tongue, and glowing green circuit-board lines spread quickly across his jaw and neck."
+      "prompt": "Close-up of <Picture 1>: he holds up a small glowing green computer chip between two fingers, places it on his tongue, and glowing green circuit-board lines spread quickly across his jaw and neck.",
+      "sfx": "electric zap, digital glitch crackle, sizzling circuitry"
     },
     {
       "id": 5,
@@ -59,7 +63,8 @@
         "trident",
         "cobra"
       ],
-      "prompt": "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> grin at each other and each place a small glowing green chip on their tongue; glowing circuit-board lines crawl over each of them, red on <Picture 1>, cyan on <Picture 2>, yellow on <Picture 3>, purple on <Picture 4>."
+      "prompt": "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> grin at each other and each place a small glowing green chip on their tongue; glowing circuit-board lines crawl over each of them, red on <Picture 1>, cyan on <Picture 2>, yellow on <Picture 3>, purple on <Picture 4>.",
+      "sfx": "electronic power-up hum rising, buzzing circuits, digital crackle"
     },
     {
       "id": 6,
@@ -67,7 +72,8 @@
       "refs": [
         "bug"
       ],
-      "prompt": "On the bass drop the giant speaker stacks bulge, shake and burst open in a cartoon explosion, and a stream of <Picture 1> creatures pours out of the broken speakers."
+      "prompt": "On the bass drop the giant speaker stacks bulge, shake and burst open in a cartoon explosion, and a stream of <Picture 1> creatures pours out of the broken speakers.",
+      "sfx": "loudspeakers bursting in an explosion, debris clattering, a swarm of insects pouring out"
     },
     {
       "id": 7,
@@ -75,7 +81,8 @@
       "refs": [
         "bug"
       ],
-      "prompt": "Chaos on the dance floor: dozens of <Picture 1> creatures scuttle through the crowd, cartoon ravers run and scatter in panic, lasers still sweeping."
+      "prompt": "Chaos on the dance floor: dozens of <Picture 1> creatures scuttle through the crowd, cartoon ravers run and scatter in panic, lasers still sweeping.",
+      "sfx": "crowd screaming in panic, people running, insects scuttling and chittering"
     },
     {
       "id": 8,
@@ -83,7 +90,8 @@
       "refs": [
         "bug"
       ],
-      "prompt": "A single <Picture 1> creature leaps straight at the camera, mandibles wide open, filling the frame."
+      "prompt": "A single <Picture 1> creature leaps straight at the camera, mandibles wide open, filling the frame.",
+      "sfx": "insect screech, loud hiss, mandibles clicking, lunge whoosh"
     },
     {
       "id": 9,
@@ -96,7 +104,8 @@
         "speedcore",
         "bug"
       ],
-      "prompt": "The camera lies tipped on its side on the floor; in the background <Picture 1>, <Picture 2>, <Picture 3>, <Picture 4> and <Picture 5> stand back to back, surrounded by a ring of <Picture 6> creatures closing in."
+      "prompt": "The camera lies tipped on its side on the floor; in the background <Picture 1>, <Picture 2>, <Picture 3>, <Picture 4> and <Picture 5> stand back to back, surrounded by a ring of <Picture 6> creatures closing in.",
+      "sfx": "many insects clicking and chittering, closing in, tense low rumble"
     },
     {
       "id": 10,
@@ -108,17 +117,68 @@
         "cobra",
         "speedcore"
       ],
-      "prompt": "The camera lies tipped on its side; <Picture 1>, <Picture 2>, <Picture 3>, <Picture 4> and <Picture 5> each dissolve upward in a sparkling column of light like a teleporter beam: red for <Picture 1>, cyan for <Picture 2>, yellow for <Picture 3>, purple for <Picture 4>, green for <Picture 5>."
+      "prompt": "The camera lies tipped on its side; <Picture 1>, <Picture 2>, <Picture 3>, <Picture 4> and <Picture 5> each dissolve upward in a sparkling column of light like a teleporter beam: red for <Picture 1>, cyan for <Picture 2>, yellow for <Picture 3>, purple for <Picture 4>, green for <Picture 5>.",
+      "sfx": "sci-fi teleporter beam shimmer, rising sparkling whoosh"
     },
     {
       "id": 11,
       "seconds": 3,
       "refs": [
+        "bug",
+        "tube"
+      ],
+      "prompt": "Inside the glowing organic tunnel of <Picture 2>, mossy green curved walls and a cobbled floor running into the dark: a <Picture 1> creature scuttles out of the darkness straight at the camera, fills the frame, and smashes the lens with its mandibles; the glass cracks and the picture cuts to black.",
+      "sfx": "insect clicking, glass cracking, lens shattering"
+    },
+    {
+      "id": 12,
+      "seconds": 5,
+      "refs": [
+        "speedcore"
+      ],
+      "prompt": "Close-up of <Picture 1>'s long spidery fingers sliding faders and spinning a vinyl record on glowing DJ decks, green lights pulsing to the beat, the crowd a blur behind.",
+      "sfx": "vinyl scratch, crowd cheering, muffled heavy bass thump"
+    },
+    {
+      "id": 13,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "Low angle on the packed crowd under sweeping green and magenta lasers: <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> in the front row with their hands up, a huge speaker stack beside them, its cone pumping hard with the bass.",
+      "sfx": "crowd whooping, speaker cone thumping with heavy bass, laser hum"
+    },
+    {
+      "id": 14,
+      "seconds": 5,
+      "refs": [
+        "speedcore",
         "bug"
       ],
-      "prompt": "A <Picture 1> creature crawls up to the camera, fills the frame, and smashes the lens with its mandibles; the glass cracks and the picture cuts to black."
+      "prompt": "<Picture 1> backs away from the DJ decks as dozens of <Picture 2> creatures swarm over the booth, sparks flying from the decks, records shattering, lights flickering.",
+      "sfx": "insects swarming and chittering, electric sparks, records shattering, lights buzzing"
+    },
+    {
+      "id": 15,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra",
+        "bug"
+      ],
+      "prompt": "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> swing their glow sticks like weapons at a wave of <Picture 5> creatures, the circuit-board markings on their skin glowing red, cyan, yellow and purple.",
+      "sfx": "whooshing swings, insects screeching, electric zaps, impacts"
     }
   ],
   "sheet_style": "1990s alternative comic character design: heavy scratchy expressive black ink lines, uneven brushy line weight, cross-hatching, wildly distorted proportions, painterly textured colour, strong contrast",
-  "sheet_negative": "3D render, CGI, photo, smooth vector art, clean flat cartoon, anime, chibi, gradient glow, blurry, multiple characters, several views, text, watermark"
+  "sheet_negative": "3D render, CGI, photo, smooth vector art, clean flat cartoon, anime, chibi, gradient glow, blurry, multiple characters, several views, text, watermark",
+  "sfx_negative": "music, melody, singing, speech, talking, voice",
+  "settings": {
+    "tube": "work/cast/tube.png: an in-game screenshot of one of N2O's tubes (HUD cropped off), the player's own capture, never committed"
+  }
 }
