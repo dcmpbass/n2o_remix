@@ -1,13 +1,14 @@
 {
   "$schema": "https://recomp.fyi/schema/v1.json",
-  "game": "N2O",
+  "game": "N2O: Nitrous Oxide",
   "system": "PS1",
   "type": "recomp",
+  "status": "playable",
+  "project": "n2o_remix",
   "toolchain": "psxrecomp",
-  "status": "exploring",
-  "project": "N2ORecomp",
   "original": {
     "region": "USA",
     "serial": "SLUS-00637"
-  }
+  },
+  "notes": "Matching progress is 40.33% bytes · 1,033/1,367 functions as of December 3, 2026. N2O Remixed supports standalone play, split-screen and netplay."
 }

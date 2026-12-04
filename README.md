@@ -92,6 +92,13 @@ the host's address. "Use my mods in the match" shows a match code both
 players can compare; your own music and the reactive glow stay off online
 because they follow each machine's audio.
 
+## Progress
+
+The game itself is also being decompiled into matching C (a separate, private project):
+40.33% of code bytes matched (1,033 of 1,367 functions) as of December 3, 2026. See
+[PROGRESS.md](PROGRESS.md). This port does not depend on it: the recompiler translates the
+whole game from your disc.
+
 ## Legal
 
 - You must own the original game. Never commit or share disc images, BIOS
