@@ -12,7 +12,12 @@ N2O Remixed is made of parts under different licenses.
    seeds/, scripts/, assets/, mods/preloaded/README.md, tools/sync_symbols.py, VERSION.
    Noncommercial means the project as a whole may not be sold.
 
-3. Libraries under their own licenses (see each LICENSE file)
+3. Matched decompilation: decomp/ (decomp/LICENSE)
+   The files in decomp/ are provided for interoperability and preservation
+   only. No license is granted beyond that. The MIT grant below does not
+   apply to decomp/.
+
+4. Libraries under their own licenses (see each LICENSE file)
    psxrecomp/lib/recomp-net/ (MIT), psxrecomp/lib/retcomm-rbengine/ (MIT),
    recomp-ui/ (MIT), and the third-party code inside those folders.
 

@@ -1,0 +1,51 @@
+format_version = 5
+id = "n2o.vr"
+version = "1.0.0"
+name = "N2O Stereo 3D / VR"
+author = "dcmpbass"
+description = "Draws N2O's 3D gameplay once per eye: side by side in the window, or in a PC VR headset (Windows build). Menus and video stay flat."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00637"
+
+[[feature]]
+id = "stereo"
+name = "Stereo 3D / VR (Experimental)"
+description = "Each eye sees the tube from its own position. Side by side works in any build; headset needs the Windows VR build and a PC VR runtime such as Quest Link."
+group = "Display"
+default_enabled = false
+
+[[option]]
+feature = "stereo"
+id = "mode"
+label = "Output"
+description = "Side by side shows both eyes in the window; headset sends them to OpenXR (falls back to side by side without a headset)."
+group = "Display"
+type = "choice"
+default = "sbs"
+
+[[option.choice]]
+value = "sbs"
+label = "Side by side"
+
+[[option.choice]]
+value = "headset"
+label = "VR headset"
+
+[[option]]
+feature = "stereo"
+id = "depth"
+label = "Depth"
+description = "Eye separation: 5 is the estimated real-world scale, lower is flatter, higher is deeper."
+group = "Display"
+type = "integer"
+min = 1
+max = 10
+step = 1
+default = 5
+
+[[plugin]]
+feature = "stereo"
+id = "n2o.vr.stereo"

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""n2o_launcher.py v1.13 -- N2O recomp launcher: mod/cheat/graphics toggles, then Play.
+"""n2o_launcher.py v1.14 -- N2O recomp launcher: mod/cheat/graphics toggles, then Play.
+v1.14: n2o.vr (stereo 3D / VR) is local-only like n2o.reactive: never part of a netplay match.
 v1.13: "N2O Remixed intro movie" checkbox: the n2o.intro boot movie (after Crystal Method's),
 enabled when intro/n2o_intro_str.py has built it; never in a netplay match (each player's movie
 is built from their own disc, so the packages would not match).
@@ -101,7 +102,7 @@ TUBE_INTENSITIES = (("Calm", 0.6), ("Normal", 1.0), ("Wild", 1.6))
 INTRO_PKG = "n2o.intro"
 INTRO_MOVIE = BUILD / "mods" / "intro-cache" / "n2o_intro.str"      # built by intro/n2o_intro_str.py
 INTRO_MANIFEST = BUILD / "mods" / "installed" / INTRO_PKG / "1.0.0" / "manifest.toml"
-LOCAL_ONLY_PKGS = {"n2o.reactive"}  # follows this machine's audio: never in a match
+LOCAL_ONLY_PKGS = {"n2o.reactive", "n2o.vr"}  # this machine's audio / display only: never in a match
 NETPLAY_MODES = (("off", "Off (single machine)"), ("host", "Host (player 1)"),
                  ("join", "Join (player 2)"))
 PGXP_KEYS = (("geometry_correction", "Smooth geometry (no polygon wobble)"),

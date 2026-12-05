@@ -41,7 +41,7 @@ the original.
 ## What you need
 
 - Your own N2O disc image (USA, SLUS-00637) as a `.cue` + `.bin` dump. Other
-  versions are not supported.
+  versions are not supported (see Supported disc below).
 - **macOS** (tested on an Intel Mac): the Xcode command line tools, CMake,
   Ninja and Python 3.11 or newer.
 - **Linux** (tested on Ubuntu, x86-64): gcc or clang, CMake, Ninja, Python
@@ -92,12 +92,38 @@ the host's address. "Use my mods in the match" shows a match code both
 players can compare; your own music and the reactive glow stay off online
 because they follow each machine's audio.
 
+## Supported disc
+
+Only this version is supported; the launcher checks your disc and refuses anything else.
+
+| Version | Serial | Data track SHA-1 | Boot EXE (SLUS_006.37) SHA-256 |
+|---|---|---|---|
+| USA | SLUS-00637 | `1dd9709b0c2cd1fd106e1ae6dc3615c56958853e` | `8291584bf5bce97fefd3ce858150ead2ce05f7fe8f8d17f4ef49ab23dc33bb4c` |
+
+## Matched decompilation
+
+`decomp/` holds the game functions that have been decompiled to C which compiles back to
+the original bytes: 1,034 functions so far, grouped by executable section (`boot.c`,
+`ovl_n2o.c`, `ovl_new.c`) and marked with their original addresses. Many still have
+address-based names (`func_8001309C`); better names and cleaner versions replace them over time.
+
+- Each function is built on its own: define `N2O_FUNCTION` to its address (for example
+  `-DN2O_FUNCTION=0x80012F9C`) with `board_context.h`. The files are not meant to compile
+  as one unit.
+- One overlay pointer table (`code_pointer_table_8008C498`) is declared, not included; it
+  comes from your own disc.
+- The remix build does not use these sources: it still recompiles the whole game from your
+  disc. They are here for reference and preservation.
+- License: the files in `decomp/` are provided for interoperability and preservation only.
+  No license is granted beyond that, and the MIT grant elsewhere in this repository does not
+  apply to them. See [decomp/LICENSE](decomp/LICENSE).
+
 ## Progress
 
-The game itself is also being decompiled into matching C (a separate, private project):
-40.33% of code bytes matched (1,033 of 1,367 functions) as of December 3, 2026. See
-[PROGRESS.md](PROGRESS.md). This port does not depend on it: the recompiler translates the
-whole game from your disc.
+The game is also being decompiled into matching C; the matched functions are in
+`decomp/` (see above). 40.33% of code bytes matched (1,033 of 1,367 functions) as of
+December 3, 2026. See [PROGRESS.md](PROGRESS.md). This port does not depend on it: the
+recompiler translates the whole game from your disc.
 
 ## Legal
 
@@ -108,7 +134,8 @@ whole game from your disc.
 - Tube editor projects (`.n2otubes`) contain level data from your disc: keep
   them to yourself.
 - Licenses: see [LICENSE](LICENSE). Our own code is MIT; the psxrecomp engine
-  is PolyForm Noncommercial, so the project as a whole may not be sold.
+  is PolyForm Noncommercial, so the project as a whole may not be sold; `decomp/`
+  has its own terms (interoperability and preservation only).
 
 ## Credits
 

@@ -1,5 +1,5 @@
 {
-  "version": "1.09",
+  "version": "1.15",
   "style": "hand-drawn 2D comic animation, every frame looks like the ink drawings in the reference pictures, not 3D, not CGI, not photographic. 1990s alternative comic art turned into an animated series: heavy scratchy expressive black ink lines with uneven brushy line weight and hatching, wildly distorted proportions, deep black shadows and strong contrast, painterly textured colour with muted moody tones and sudden saturated neon accents, surreal dreamlike mood",
   "negative": "3D render, CGI, realistic, photo, Pixar, soft shading, gradient, blurry, watermark, text, logo, extra limbs, deformed hands",
   "sheet_suffix": "full body, front view, standing in a relaxed neutral pose, centered, plain white background, even flat lighting, no glow, no shading, no texture, no text",
@@ -63,7 +63,7 @@
         "trident",
         "cobra"
       ],
-      "prompt": "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> grin at each other and each place a small glowing green chip on their tongue; glowing circuit-board lines crawl over each of them, red on <Picture 1>, cyan on <Picture 2>, yellow on <Picture 3>, purple on <Picture 4>.",
+      "prompt": "Close-up of <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> in a tight huddle, hands empty except for one tiny flat square green computer chip each, a real microchip with gold contact pins, held up between finger and thumb like a coin. They grin at each other, lay the chips flat on their tongues and close their mouths, just as the DJ did; then glowing circuit-board lines crawl over their jaws and necks, red on <Picture 1>, cyan on <Picture 2>, yellow on <Picture 3>, purple on <Picture 4>. No glow sticks anywhere in the shot.",
       "sfx": "electronic power-up hum rising, buzzing circuits, digital crackle"
     },
     {
@@ -171,8 +171,348 @@
         "cobra",
         "bug"
       ],
-      "prompt": "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> swing their glow sticks like weapons at a wave of <Picture 5> creatures, the circuit-board markings on their skin glowing red, cyan, yellow and purple.",
+      "prompt": "Low wide shot on the dance floor: <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> stand back to back in a tight circle, facing outward, glow sticks raised in both fists like weapons, the circuit-board markings on their skin glowing red, cyan, yellow and purple. A swarm of <Picture 5> creatures closes in on them from every side; the camera slowly circles the four as the ring of bugs tightens.",
       "sfx": "whooshing swings, insects screeching, electric zaps, impacts"
+    },
+    {
+      "id": 16,
+      "seconds": 5,
+      "refs": [
+        "bug"
+      ],
+      "prompt": "A <Picture 1> creature rears up on the packed rave dance floor; the loudspeaker cone on its back and the grille in its chest pulse, then fire a visible shockwave blast of sound rings. Ravers caught in the blast dissolve into glowing neon pixels and ash that scatter into the air, the crowd behind them screaming and fleeing.",
+      "sfx": "deep bass speaker blast, sonic shockwave, crackling disintegration, crowd screaming"
+    },
+    {
+      "id": 17,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "bug"
+      ],
+      "spare": true,
+      "prompt": "Close-up: <Picture 1> swings a glowing red glow stick straight into a <Picture 2> creature; on impact the bug bursts apart into green sparks and chrome shards in a flash of red light.",
+      "sfx": "glow stick whoosh, heavy impact, electric burst, metal shards scattering"
+    },
+    {
+      "id": 18,
+      "seconds": 5,
+      "refs": [
+        "bug"
+      ],
+      "spare": true,
+      "prompt": "Extreme close-up on a <Picture 1> creature's face in strobing club light: its glowing green eyes snap open, chrome mandibles spread wide, and the speaker grille in its chest begins to throb.",
+      "sfx": "low insect hiss, mandibles clicking, building bass throb"
+    },
+    {
+      "id": 19,
+      "seconds": 5,
+      "refs": [
+        "bug"
+      ],
+      "prompt": "Rain-slick city street at night, empty; a neon-green rave flyer pasted on a brick wall flaps in the wind, printed with a cartoon of <Picture 1> wearing headphones; a passing car's headlights sweep across it.",
+      "sfx": "rain, distant traffic, paper flapping in the wind, low ambient hum",
+      "long_cut": true
+    },
+    {
+      "id": 20,
+      "seconds": 5,
+      "refs": [
+        "mantis"
+      ],
+      "prompt": "In a cluttered teenage bedroom lit only by a lava lamp, <Picture 1> pulls her oversized red hoodie on, grabs a fistful of glow sticks from the desk and snaps one; red light floods her face as she smirks.",
+      "sfx": "fabric rustling, glow stick snap and crackle, quiet room tone",
+      "long_cut": true
+    },
+    {
+      "id": 21,
+      "seconds": 5,
+      "refs": [
+        "angel"
+      ],
+      "prompt": "<Picture 1> stands in front of a bedroom mirror covered in stickers, tugs her cyan bucket hat down over her two hair buns and strikes a pose, fairy lights twinkling around the mirror.",
+      "sfx": "soft room tone, fabric rustle, a playful giggle",
+      "long_cut": true
+    },
+    {
+      "id": 22,
+      "seconds": 5,
+      "refs": [
+        "cobra"
+      ],
+      "prompt": "<Picture 1> fastens his silver chain in a dark bedroom; headlights sweep across the walls and a car horn sounds outside; he looks out of the window and grins.",
+      "sfx": "chain clinking, car horn honking twice outside, engine idling",
+      "long_cut": true
+    },
+    {
+      "id": 23,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "Night drive: <Picture 3> drives a battered yellow hatchback with <Picture 1>, <Picture 2> and <Picture 4> crammed inside, all four nodding their heads to the music, orange streetlights streaking past the windows.",
+      "sfx": "car engine, muffled bass from the car stereo, road noise",
+      "long_cut": true
+    },
+    {
+      "id": 24,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "A battered yellow hatchback pulls up outside a huge derelict warehouse in an industrial district; green light pulses through its cracked windows with the bass, and <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> climb out and stare up at it.",
+      "sfx": "car doors slamming, muffled bass booming from inside a building, distant crowd",
+      "long_cut": true
+    },
+    {
+      "id": 25,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "Low-angle hero walk in slow motion: <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> stride side by side across a wet car park toward the warehouse, steam rising from the drains, glow sticks swinging at their sides.",
+      "sfx": "footsteps on wet tarmac, steam hissing, muffled bass through walls",
+      "long_cut": true
+    },
+    {
+      "id": 26,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "A long queue of cartoon ravers snakes around the warehouse wall under a flickering sodium light; <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> join the end of the line, the puddles at their feet rippling with every bass thump.",
+      "sfx": "crowd chatter outdoors, muffled bass thumping, water rippling",
+      "long_cut": true
+    },
+    {
+      "id": 27,
+      "seconds": 5,
+      "refs": [
+        "angel",
+        "cobra"
+      ],
+      "prompt": "In the queue outside the warehouse: <Picture 1> bounces on her toes trying to see over the crowd ahead while <Picture 2> leans against the brick wall with his arms folded, dust shaking down from the bricks with every bass hit.",
+      "sfx": "crowd chatter, muffled bass rattling bricks, sneakers scuffing",
+      "long_cut": true
+    },
+    {
+      "id": 28,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "A huge bouncer in dark shades presses a glowing green beetle-shaped stamp onto the hands of <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4>, then hauls open a steel door: a blinding wall of green light and sound bursts out over them.",
+      "sfx": "stamp thud, heavy steel door grinding open, music and crowd roar bursting out",
+      "long_cut": true
+    },
+    {
+      "id": 29,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "Psychedelic trip inside the rave: the lasers bend into liquid ribbons, the crowd's faces stretch and melt like wax and colour trails smear behind every movement, as <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> stare around in wonder.",
+      "sfx": "warping whooshes, reversed shimmer, swirling tones, muffled crowd",
+      "long_cut": true
+    },
+    {
+      "id": 30,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> dance, the circuit-board markings on their skin pulsing to the beat in red, cyan, yellow and purple, their glow sticks drawing long neon light trails that hang in the air.",
+      "sfx": "glow sticks whooshing, shimmering electronic sparkle, crowd cheering",
+      "long_cut": true
+    },
+    {
+      "id": 31,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "Low swooping camera over the dance floor, which has turned into a glowing green circuit board: every footstep of <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> and the dancers around them sends a neon ripple spreading across it.",
+      "sfx": "stomping feet, electric ripple tones, crowd cheering",
+      "long_cut": true
+    },
+    {
+      "id": 32,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel"
+      ],
+      "prompt": "<Picture 1> and <Picture 2> dance face to face with their eyes closed, euphoric, their hair and clothes floating in slow motion as waves of rainbow light wash over them.",
+      "sfx": "slow-motion whoosh, dreamy shimmer, distant crowd",
+      "long_cut": true
+    },
+    {
+      "id": 33,
+      "seconds": 5,
+      "refs": [
+        "trident",
+        "cobra"
+      ],
+      "prompt": "A dance battle inside a ring of cheering ravers: <Picture 2> spins on his back on the floor, then <Picture 1> answers with a wild robot dance, his headphones flying around his neck.",
+      "sfx": "crowd whooping and clapping, sneakers squeaking, spinning whooshes",
+      "long_cut": true
+    },
+    {
+      "id": 34,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "Kaleidoscope: the grinning faces of <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> multiply and rotate in a symmetrical kaleidoscope pattern of red, cyan, yellow and purple, pulsing outward with the beat.",
+      "sfx": "shimmering chimes, swirling synth whoosh",
+      "long_cut": true
+    },
+    {
+      "id": 35,
+      "seconds": 5,
+      "refs": [
+        "speedcore"
+      ],
+      "prompt": "<Picture 1> at the DJ decks frowns as the record skips; the screens on his mixer glitch and fill with green static, and a deep crack runs up the giant speaker stack behind him.",
+      "sfx": "record skipping, digital glitch noise, low creaking crack",
+      "long_cut": true
+    },
+    {
+      "id": 36,
+      "seconds": 5,
+      "refs": [
+        "bug"
+      ],
+      "prompt": "The club lights flicker and die; the colours drain to a sickly grey-green and the crowd keeps dancing in silhouette, too slowly, while a strobe catches twitching <Picture 1> shapes crawling in the rafters above.",
+      "sfx": "lights powering down, slowed crowd murmur, faint skittering in the rafters",
+      "long_cut": true
+    },
+    {
+      "id": 37,
+      "seconds": 5,
+      "refs": [
+        "mantis"
+      ],
+      "prompt": "In flickering darkness the red glow stick of <Picture 1> dims and sputters, the circuit markings on her skin glitch, and she glances over her shoulder, uneasy, as something skitters past in the shadows.",
+      "sfx": "glow stick fizzing out, electric glitch crackle, skittering in the dark, uneasy breathing",
+      "long_cut": true
+    },
+    {
+      "id": 38,
+      "seconds": 5,
+      "refs": [
+        "bug"
+      ],
+      "prompt": "<Picture 1> creatures crawl across the ceiling and the laser rig, the lasers now shooting from their glowing green eyes and sweeping over ravers fleeing toward the exit.",
+      "sfx": "insects skittering on metal, laser zaps, crowd screaming, stampeding feet",
+      "long_cut": true
+    },
+    {
+      "id": 39,
+      "seconds": 5,
+      "refs": [
+        "angel",
+        "trident",
+        "cobra",
+        "bug"
+      ],
+      "prompt": "<Picture 1> cartwheels over a <Picture 4> creature, <Picture 3> whips his glow sticks round like nunchucks and <Picture 2> knocks a bug flying with a sound blast from his headphones; every strike leaves a trail of their colour.",
+      "sfx": "whooshes, heavy impacts, insect shrieks, electric zaps",
+      "long_cut": true
+    },
+    {
+      "id": 40,
+      "seconds": 5,
+      "refs": [
+        "speedcore",
+        "bug"
+      ],
+      "prompt": "<Picture 1> vaults over the DJ booth, long black coat flaring, green visor goggles blazing, and lands among the <Picture 2> creatures, scattering them with a shockwave of green light.",
+      "sfx": "leap whoosh, heavy landing, green energy shockwave, insects scattering",
+      "long_cut": true
+    },
+    {
+      "id": 41,
+      "seconds": 5,
+      "refs": [
+        "trident"
+      ],
+      "prompt": "<Picture 1> spins a set of car keys on his finger, slings his big headphones round his neck and drops into the driver's seat of a battered yellow hatchback under a streetlight, revving the engine.",
+      "sfx": "keys jingling, car door slam, engine revving",
+      "long_cut": true
+    },
+    {
+      "id": 42,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "Across the dark dance floor the crowd's glow sticks go out one by one in a wave, until only the red, cyan, yellow and purple glow of <Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> is left, lighting their worried faces.",
+      "sfx": "glow sticks fizzing out one by one, crowd murmur fading, eerie low drone",
+      "long_cut": true
+    },
+    {
+      "id": 43,
+      "seconds": 5,
+      "refs": [
+        "bug"
+      ],
+      "prompt": "The giant speaker stacks breathe in and out like lungs, their cones rippling, dust raining down, a sickly green glow leaking through the grilles, and the silhouette of a <Picture 1> creature pressing against the mesh from inside.",
+      "sfx": "deep breathing bass swell, speaker cones flexing, dust trickling, muffled insect clicking",
+      "long_cut": true
+    },
+    {
+      "id": 44,
+      "seconds": 5,
+      "refs": [
+        "bug"
+      ],
+      "prompt": "Extreme close-up of a speaker grille: chrome spiky legs of a <Picture 1> creature poke out between the mesh and twitch in time with the bass.",
+      "sfx": "metal mesh scraping, insect legs twitching and clicking, heavy bass pulse",
+      "long_cut": true
+    },
+    {
+      "id": 45,
+      "seconds": 5,
+      "refs": [
+        "mantis",
+        "angel",
+        "trident",
+        "cobra"
+      ],
+      "prompt": "<Picture 1>, <Picture 2>, <Picture 3> and <Picture 4> back away step by step, staring up at the towering speaker stacks as the bass swells: the cones bulge outward, cracks spread across them and green light spills out.",
+      "sfx": "rising bass swell, cracking wood and plastic, nervous footsteps",
+      "long_cut": true
     }
   ],
   "sheet_style": "1990s alternative comic character design: heavy scratchy expressive black ink lines, uneven brushy line weight, cross-hatching, wildly distorted proportions, painterly textured colour, strong contrast",

@@ -35,7 +35,11 @@ out_dir = "generated"
 strict = true
 # Mod function-entry hooks (game C must be regenerated after changes):
 # 0x80073718 PutDispEnv (once per frame), 0x80045214 model draw, 0x800734DC DrawOTag -- n2o.reactive.
-mod_function_entry_funcs = ["0x80073718", "0x80045214", "0x800734DC"]
+# 0x80021C9C gameplay frame (update + packet build) -- n2o.vr stereo replay; 0x8004D384 audio/CD
+# update, 0x8004C110/0x8004C1B8/0x8004C308 sound effects and 0x8007B7DC (their SPU access) --
+# skipped inside n2o.vr eye replays.
+mod_function_entry_funcs = ["0x80073718", "0x80045214", "0x800734DC", "0x80021C9C",
+                            "0x8004D384", "0x8004C110", "0x8004C1B8", "0x8004C308", "0x8007B7DC"]
 
 [runtime]
 window_title = "N2O Remixed"
